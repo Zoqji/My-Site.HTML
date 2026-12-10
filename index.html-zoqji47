@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Breach Simulation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #00ff41;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+}
+
+.terminal {
+    padding: 25px;
+    height: 100vh;
+    overflow-y: auto;
+    text-shadow: 0 0 6px #00ff41;
+}
+
+.header {
+    border-bottom: 1px solid #00ff41;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+.header h2 {
+    letter-spacing: 3px;
+}
+
+#output {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.cursor {
+    display: inline-block;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.warning {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.96);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    animation: flicker 0.5s infinite;
+}
+
+.warning h1 {
+    color: red;
+    font-size: clamp(30px, 7vw, 55px);
+    text-shadow: 0 0 20px red;
+}
+
+.warning h2 {
+    color: #00ff41;
+    font-size: clamp(20px, 5vw, 35px);
+}
+
+.warning p {
+    color: white;
+    font-size: 17px;
+    max-width: 600px;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.88; }
+}
+
+.progress {
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #00ff41;
+    height: 15px;
+    margin-top: 15px;
+}
+
+.bar {
+    width: 0%;
+    height: 100%;
+    background: #00ff41;
+    transition: width 0.2s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal" id="terminal">
+
+    <div class="header">
+        <h2>CYBER SECURITY TERMINAL</h2>
+        <div>REMOTE SYSTEM SIMULATION v9.4</div>
+        <div>STATUS: INITIALIZING...</div>
+    </div>
+
+    <div id="output"></div>
+    <span class="cursor">█</span>
+
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <p id="percentage">SIMULATION: 0%</p>
+    <p id="timer">TIME REMAINING: 60 SECONDS</p>
+
+</div>
+
+<div class="warning" id="warning">
+    <h1>⚠ WARNING ⚠</h1>
+    <h2>PAYLOAD INSTALLED</h2>
+    <p>
+        YOUR DEVICE HAS NOW BEEN LEAKED
+        TO DARK WEB SITES!!!
+    </p>
+    <h3 style="color:#00ff41">
+        SYSTEM BREACH SIMULATION COMPLETE
+    </h3>
+    <p style="color:#888">
+        Relax. It's a prank. Your device is safe.
+    </p>
+</div>
+
+<script>
+const output = document.getElementById("output");
+const bar = document.getElementById("bar");
+const percentage = document.getElementById("percentage");
+const timer = document.getElementById("timer");
+
+const messages = [
+    "[BOOT] Initializing terminal...",
+    "[OK] Connecting to simulation server...",
+    "[SCAN] Scanning imaginary network ports...",
+    "[OK] Simulated connection established.",
+    "[LOAD] Loading fictional payload...",
+    "[VIRUS] Preparing fake virus package...",
+    "[DOWNLOAD] Downloading simulated payload...",
+    "[SCAN] Analyzing fictional system files...",
+    "[ACCESS] Simulating system access...",
+    "[WARNING] Simulated firewall bypass...",
+    "[DATA] Generating fictional data packets...",
+    "[UPLOAD] Simulating data transfer...",
+    "[ENCRYPT] Running fake encryption sequence...",
+    "[NETWORK] Simulating dark web connection...",
+    "[PAYLOAD] Installation simulation running...",
+    "[SYSTEM] Finalizing simulation...",
+    "[ALERT] Simulation nearly complete..."
+];
+
+let elapsed = 0;
+let messageIndex = 0;
+
+function addMessage(message) {
+    output.innerHTML += message + "\n";
+    document.getElementById("terminal").scrollTop =
+        document.getElementById("terminal").scrollHeight;
+}
+
+addMessage("====================================");
+addMessage("      SYSTEM BREACH SIMULATOR");
+addMessage("====================================");
+addMessage("");
+
+const interval = setInterval(() => {
+
+    elapsed++;
+
+    let progress = Math.min(
+        Math.floor((elapsed / 60) * 100), 100
+    );
+
+    bar.style.width = progress + "%";
+    percentage.textContent =
+        "SIMULATION: " + progress + "%";
+
+    timer.textContent =
+        "TIME REMAINING: " + (60 - elapsed) + " SECONDS";
+
+    if (messageIndex < messages.length) {
+        addMessage(messages[messageIndex]);
+        messageIndex++;
+    } else {
+        addMessage(
+            "[PROCESS] Running background simulation..."
+        );
+    }
+
+    if (elapsed >= 60) {
+        clearInterval(interval);
+        document.getElementById("terminal").style.display =
+            "none";
+
+        document.getElementById("warning").style.display =
+            "flex";
+    }
+
+}, 1000);
+</script>
+
+</body>
+</html>
